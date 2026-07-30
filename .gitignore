@@ -1,0 +1,51 @@
+# ==========================================
+# 1. Terraform 内部ファイル & ローカル状態 (State)
+# ==========================================
+# プロバイダーのプラグインやモジュール群
+.terraform/
+
+# ローカルでの実行状態ファイル（機密情報が含まれるため絶対コミット禁止）
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# 事故防止用のロックファイル（複数人での同時実行制御用）
+.terraform.tfstate.lock.info
+
+# 変数ファイル（本番パスワードなどを含める場合があるため除外）
+# ※ 共通のダミー値用（example.tfvarsなど）は例外として許可
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLIの設定ファイルやログ
+.terraformrc
+terraform.rc
+crash.log
+*.panic.log
+
+# ==========================================
+# 2. Lambda / アプリケーション自動生成物
+# ==========================================
+# archive_file 等で自動生成されたZIPパッケージ
+*.zip
+
+# Python / Node.js 実行環境のキャッシュ
+__pycache__/
+*.py[cod]
+*$py.class
+node_modules/
+
+# ==========================================
+# 3. エディタ & 開発ツール生成物
+# ==========================================
+# Vim タグジャンプ用ファイル (ctags / hcltags)
+tags
+
+# VS Code / JetBrains / Mac
+.vscode/
+.idea/
+.DS_Store
